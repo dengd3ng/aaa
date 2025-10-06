@@ -1,10 +1,26 @@
 // src/components/minuman/RecipeGrid.jsx
-import { Clock, Star, ChefHat } from 'lucide-react';
+import { Clock, Star, ChefHat, Heart } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
+import { getFavorites, addFavorite, removeFavorite } from '../../utils/favorite';
 
 export default function RecipeGrid({ recipes }) {
   const [visibleCards, setVisibleCards] = useState(new Set());
+  const [favorites, setFavorites] = useState([]);
   const cardRefs = useRef([]);
+  // Load favorites from localStorage on mount
+  useEffect(() => {
+    setFavorites(getFavorites().filter(fav => fav.startsWith('minuman-')));
+  }, []);
+
+  // Handler for favorite toggle
+  const handleFavorite = (id) => {
+    if (favorites.includes(`minuman-${id}`)) {
+      removeFavorite('minuman', id);
+    } else {
+      addFavorite('minuman', id);
+    }
+    setFavorites(getFavorites().filter(fav => fav.startsWith('minuman-')));
+  };
 
   useEffect(() => {
     cardRefs.current = cardRefs.current.slice(0, recipes.length);
@@ -34,12 +50,6 @@ export default function RecipeGrid({ recipes }) {
 
   return (
     <section>
-      <h1 className="text-3xl md:text-5xl font-bold text-slate-800 text-center mb-4">
-        Jelajahi Resep Minuman
-      </h1>
-      <p className="text-center text-slate-500 max-w-2xl mx-auto mb-8">
-        Temukan minuman segar, hangat, dan kekinian. Mulai dari kopi hingga jus buah, semua ada di sini.
-      </p>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
         {recipes.map((recipe, index) => (
           <div 
@@ -51,7 +61,6 @@ export default function RecipeGrid({ recipes }) {
                 : 'translate-y-8 opacity-0'
             }`}
           >
-            {/* Card structure is consistent, only the tag is changed */}
             <div className="relative bg-white/15 backdrop-blur-xl border border-white/25 rounded-2xl md:rounded-3xl overflow-hidden shadow-lg md:shadow-2xl shadow-green-500/5 hover:shadow-green-500/15 transition-all duration-500 cursor-pointer group-hover:scale-105 group-hover:bg-white/20">
               <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-green-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="relative h-32 md:h-56 overflow-hidden">
@@ -61,6 +70,14 @@ export default function RecipeGrid({ recipes }) {
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+                {/* Tombol favorit */}
+                <button
+                  className={`absolute top-2 right-2 z-20 p-1 rounded-full bg-white/80 hover:bg-pink-100 transition-colors`}
+                  onClick={e => { e.stopPropagation(); handleFavorite(recipe.id); }}
+                  aria-label={favorites.includes(`minuman-${recipe.id}`) ? 'Hapus dari favorit' : 'Tambah ke favorit'}
+                >
+                  <Heart className={`w-6 h-6 ${favorites.includes(`minuman-${recipe.id}`) ? 'text-pink-500 fill-pink-500' : 'text-gray-400'} transition-colors`} fill={favorites.includes(`minuman-${recipe.id}`) ? 'currentColor' : 'none'} />
+                </button>
               </div>
               <div className="relative z-10 p-4 md:p-8">
                 <div className="flex items-center justify-between mb-3 md:mb-4">

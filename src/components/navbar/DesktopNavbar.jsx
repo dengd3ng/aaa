@@ -4,9 +4,9 @@ import logoUrl from '../../assets/LOGORN.png';
 export default function DesktopNavbar({ currentPage, onNavigate }) {
   const navItems = [
     { id: 'home', label: 'Beranda' },
-    { id: 'makanan', label: 'Makanan' },
-    { id: 'minuman', label: 'Minuman' },
-    { id: 'profile', label: 'Profile' }
+    { id: 'resep', label: 'Resep' },
+    { id: 'profile', label: 'Profile' },
+    { id: 'favorite', label: 'Favorite' }
   ];
 
   return (

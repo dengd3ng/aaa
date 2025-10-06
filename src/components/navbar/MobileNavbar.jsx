@@ -1,12 +1,12 @@
 // src/components/MobileNavbar.jsx
-import { Home, ChefHat, Coffee, User } from 'lucide-react';
+import { Home, BookOpen, User, Heart } from 'lucide-react';
 
 export default function MobileNavbar({ currentPage, onNavigate }) {
   const navItems = [
     { id: 'home', label: 'Beranda', icon: Home },
-    { id: 'makanan', label: 'Makanan', icon: ChefHat },
-    { id: 'minuman', label: 'Minuman', icon: Coffee },
-    { id: 'profile', label: 'Profile', icon: User }
+    { id: 'resep', label: 'Resep', icon: BookOpen },
+    { id: 'profile', label: 'Profile', icon: User },
+    { id: 'favorite', label: 'Favorite', icon: Heart }
   ];
 
   return (

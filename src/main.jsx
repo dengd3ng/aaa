@@ -3,9 +3,9 @@ import { StrictMode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import SplashScreen from './pages/SplashScreen';
 import HomePage from './pages/HomePage';
-import MakananPage from './pages/MakananPage';
-import MinumanPage from './pages/MinumanPage';
+import ResepPage from './pages/ResepPage';
 import ProfilePage from './pages/ProfilePage';
+import FavoritePage from './pages/FavoritePage';
 import DesktopNavbar from './components/navbar/DesktopNavbar';
 import MobileNavbar from './components/navbar/MobileNavbar';
 import './index.css'
@@ -27,12 +27,12 @@ function AppRoot() {
     switch (currentPage) {
       case 'home':
         return <HomePage />;
-      case 'makanan':
-        return <MakananPage />;
-      case 'minuman':
-        return <MinumanPage />;
+      case 'resep':
+        return <ResepPage />;
       case 'profile':
         return <ProfilePage />;
+      case 'favorite':
+        return <FavoritePage />;
       default:
         return <HomePage />;
     }
